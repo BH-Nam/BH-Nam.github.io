@@ -44,7 +44,23 @@ h1 { font-size: clamp(2.5rem, 8vw, 5rem); margin: .5rem 0 1rem; }
 h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
 .content-section { border-top: 1px solid var(--border); padding: 4rem 0; }
 .content-section p { color: var(--muted); }
-.game-placeholder { background: var(--surface); border-radius: 1rem; margin-bottom: 4rem; padding: 2rem; }
+.game-section { margin-bottom: 4rem; }
+.game-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: clamp(1rem, 4vw, 2rem); }
+.game-heading { align-items: start; display: flex; gap: 1rem; justify-content: space-between; }
+.game-heading h3 { font-size: 1.75rem; margin: .25rem 0 0; }
+.scoreboard { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: end; margin: .25rem 0 0; }
+.scoreboard span { background: var(--background); border-radius: .5rem; color: var(--muted); padding: .35rem .6rem; }
+.scoreboard strong { color: var(--text); margin-left: .25rem; }
+.game-status { color: var(--muted); min-height: 1.6em; }
+.game-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.game-button, .game-controls button { background: var(--surface); border: 1px solid var(--border); border-radius: .55rem; color: var(--text); cursor: pointer; font: inherit; min-height: 44px; padding: .55rem .9rem; }
+.game-button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.game-button:disabled { cursor: not-allowed; opacity: .5; }
+#game-canvas { background: #f0f5ed; border: 2px solid var(--border); display: block; image-rendering: pixelated; margin: 0 auto; max-width: 100%; width: min(400px, 100%); }
+.game-controls { display: grid; gap: .4rem; justify-items: center; margin: 1rem auto 0; max-width: 220px; }
+.game-controls > div { display: flex; gap: .4rem; }
+.game-controls button { font-size: 1.1rem; min-width: 52px; touch-action: manipulation; }
+.game-help { color: var(--muted); font-size: .9rem; margin-bottom: 0; text-align: center; }
 .site-footer { color: var(--muted); margin: 0 auto; max-width: var(--content-width); padding: 0 1.25rem 3rem; }
 
 @media (max-width: 640px) {
@@ -53,6 +69,8 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
   .site-nav { display: none; flex-basis: 100%; flex-direction: column; gap: .5rem; padding-top: 1rem; }
   .site-nav.is-open { display: flex; }
   .hero { min-height: 45vh; padding: 6rem 0 4rem; }
+  .game-heading { display: block; }
+  .scoreboard { justify-content: start; margin-top: 1rem; }
 }
 
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
